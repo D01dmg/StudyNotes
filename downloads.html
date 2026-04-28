@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Download — StudyNotes</title>
+  <meta name="description" content="Download StudyNotes for macOS and Windows. Free, open source." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ── Nav ─────────────────────────────────────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <span class="accent">&gt;</span>
+    <span class="name">STUDY.OS</span>
+    <span class="cursor">_</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html">About</a>
+    <a href="downloads.html" class="active">Downloads</a>
+    <a href="https://github.com/D01dmg/StudyNotes" target="_blank" rel="noopener">GitHub</a>
+    <a href="downloads.html" class="btn-download">⬇ Download</a>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────────────── -->
+<div class="dl-hero">
+  <div class="dl-hero-bg"></div>
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Downloads</div>
+      <h1 class="section-title">Download StudyNotes</h1>
+      <p class="section-desc">Free. No account. No subscription. Your notes stay on your machine.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ── Main content ─────────────────────────────────────────────────────── -->
+<div class="container" style="padding-bottom: 120px;">
+
+  <!-- Platform banner -->
+  <div id="platform-banner"></div>
+
+  <!-- Download cards -->
+  <div class="dl-cards reveal">
+
+    <div class="dl-card" data-platform="mac">
+      <div class="dl-card-platform">macOS</div>
+      <div class="dl-card-name">Apple Silicon</div>
+      <div class="dl-card-sub">M1 · M2 · M3 · M4</div>
+      <div class="dl-card-file">StudyNotes-AppleSilicon.dmg</div>
+      <a href="https://github.com/D01dmg/StudyNotes/releases/download/Version-1.0.0/StudyNotes-AppleSilicon.dmg" class="btn btn-primary">⬇ Download</a>
+    </div>
+
+    <div class="dl-card" data-platform="mac">
+      <div class="dl-card-platform">macOS</div>
+      <div class="dl-card-name">Intel Mac</div>
+      <div class="dl-card-sub">2020 and earlier</div>
+      <div class="dl-card-file">StudyNotes-Intel.dmg</div>
+      <a href="https://github.com/D01dmg/StudyNotes/releases/download/Version-1.0.0/StudyNotes-Intel.dmg" class="btn btn-primary">⬇ Download</a>
+    </div>
+
+    <div class="dl-card" data-platform="win">
+      <div class="dl-card-platform">Windows</div>
+      <div class="dl-card-name">Windows</div>
+      <div class="dl-card-sub">64-bit · Windows 10 / 11</div>
+      <div class="dl-card-file">StudyNotes.Setup.1.0.0.exe</div>
+      <a href="https://github.com/D01dmg/StudyNotes/releases/download/Version-1.0.0/StudyNotes.Setup.1.0.0.exe" class="btn btn-primary">⬇ Download</a>
+    </div>
+
+  </div>
+
+  <hr class="divider" style="margin-bottom: 48px;" />
+
+  <!-- Not sure which -->
+  <div class="reveal" style="margin-bottom: 16px;">
+    <div class="section-label">Help</div>
+    <h2 class="section-title" style="font-size: 22px; margin-bottom: 32px;">Not sure which version?</h2>
+  </div>
+
+  <div class="accordion reveal">
+    <div class="accordion-header">
+      Which Mac download do I need?
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="which-grid">
+        <div class="which-card">
+          <div class="which-card-title">Apple Silicon (M1–M4)</div>
+          <div class="which-steps">
+            <div class="which-step">Click the Apple menu → <strong>About This Mac</strong></div>
+            <div class="which-step">If it says <strong>Apple M1</strong>, <strong>M2</strong>, <strong>M3</strong>, or <strong>M4</strong> — this is your version</div>
+          </div>
+        </div>
+        <div class="which-card">
+          <div class="which-card-title">Intel Mac</div>
+          <div class="which-steps">
+            <div class="which-step">Click the Apple menu → <strong>About This Mac</strong></div>
+            <div class="which-step">If it says <strong>Intel Core i5</strong>, <strong>i7</strong>, or similar — this is your version</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion reveal">
+    <div class="accordion-header">
+      Which Windows download do I need?
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+      <div class="which-card" style="max-width: 480px;">
+        <div class="which-card-title">Windows (x64)</div>
+        <div class="which-steps">
+          <div class="which-step">Open <strong>Settings → System → About</strong></div>
+          <div class="which-step">Look for <strong>System type</strong></div>
+          <div class="which-step">If it says <strong>64-bit operating system</strong> — download the Windows version above. This covers almost all modern Windows PCs.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <hr class="divider" style="margin: 48px 0;" />
+
+  <!-- First launch -->
+  <div class="reveal" style="margin-bottom: 32px;">
+    <div class="section-label">First Launch</div>
+    <h2 class="section-title" style="font-size: 22px; margin-bottom: 8px;">Opening the app for the first time</h2>
+    <p style="font-size: 13px; color: var(--text-2); max-width: 560px; line-height: 1.8;">
+      Both macOS and Windows may show a security warning on first launch because the app is not signed with a paid developer certificate.
+      This is expected — the app is safe to open.
+    </p>
+  </div>
+
+  <div class="accordion reveal open">
+    <div class="accordion-header">
+      First launch instructions
+      <span class="accordion-arrow">▼</span>
+    </div>
+    <div class="accordion-body">
+
+      <div class="tabs">
+        <button class="tab-btn active">macOS</button>
+        <button class="tab-btn">Windows</button>
+      </div>
+
+      <div class="tab-pane active">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Open the DMG</div>
+              <div class="step-desc">Double-click the downloaded <code>.dmg</code> file to mount it.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Drag to Applications</div>
+              <div class="step-desc">Drag <strong>StudyNotes</strong> into your <strong>Applications</strong> folder, then eject the DMG.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Right-click to open</div>
+              <div class="step-desc">In your Applications folder, <strong>right-click</strong> (or Control-click) StudyNotes and select <strong>Open</strong>.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-body">
+              <div class="step-title">Confirm in the dialog</div>
+              <div class="step-desc">Click <strong>Open</strong> in the dialog that appears. You only need to do this once — after that it opens normally.</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-box">
+          <strong>Still blocked?</strong> Go to <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong> next to the StudyNotes entry.
+        </div>
+      </div>
+
+      <div class="tab-pane">
+        <div class="steps">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <div class="step-title">Run the installer</div>
+              <div class="step-desc">Double-click the downloaded <code>.exe</code> file.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <div class="step-title">Click More info</div>
+              <div class="step-desc">If Windows SmartScreen shows a warning, click <strong>More info</strong> in the blue dialog.</div>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <div class="step-title">Click Run anyway</div>
+              <div class="step-desc">Click <strong>Run anyway</strong>. The installer will start. You only need to do this once.</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-box">
+          <strong>Still blocked?</strong> Open <strong>Windows Security → App &amp; browser control → Reputation-based protection</strong> and allow the app, or click <strong>Run anyway</strong> when prompted.
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- ── Footer ───────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-logo"><span class="accent">&gt;</span> STUDY.OS</div>
+    <div class="footer-links">
+      <a href="index.html">About</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/D01dmg/StudyNotes" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-copy">MIT License · Free and open source</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

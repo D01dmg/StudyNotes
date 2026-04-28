@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyNotes — Build better notes. Study smarter.</title>
+  <meta name="description" content="A minimal macOS and Windows desktop app for building and studying notes." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- ── Nav ─────────────────────────────────────────────────────────────── -->
+<nav>
+  <a class="nav-logo" href="index.html">
+    <span class="accent">&gt;</span>
+    <span class="name">STUDY.OS</span>
+    <span class="cursor">_</span>
+  </a>
+  <div class="nav-links">
+    <a href="index.html" class="active">About</a>
+    <a href="downloads.html">Downloads</a>
+    <a href="downloads.html" class="btn-download">⬇ Download</a>
+  </div>
+</nav>
+
+<!-- ── Hero ────────────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-eyebrow">Free · macOS · Windows · Open Source</div>
+      <h1 class="hero-title">
+        Build better notes.<br>
+        <span class="glow">Study smarter.</span>
+      </h1>
+      <p class="hero-subtitle" id="typewriter" data-text="A minimal desktop app for building and studying notes."></p>
+      <div class="hero-actions">
+        <a href="downloads.html" class="btn btn-primary btn-lg">⬇ Download Free</a>
+        <a href="#story" class="btn btn-lg">See how it works ↓</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── App Story ────────────────────────────────────────────────────────── -->
+<div id="story" class="story-section">
+
+  <!-- Sticky app panel -->
+  <div class="story-pin">
+    <div class="app-window" id="appWindow">
+
+      <!-- Window chrome -->
+      <div class="aw-chrome">
+        <span class="aw-dot red"></span>
+        <span class="aw-dot yellow"></span>
+        <span class="aw-dot green-dot"></span>
+        <span class="aw-title">StudyNotes</span>
+      </div>
+
+      <!-- App content area — zooms via JS -->
+      <div class="aw-content" id="awContent">
+
+        <!-- ── VIEW: Main Page ──────────────────────────────────────── -->
+        <div class="av active" id="av-main">
+          <div class="av-bar">
+            <div class="av-logo-row">
+              <span class="g fw7">&gt;</span>
+              <span style="color:var(--text-1);font-weight:700;letter-spacing:.08em;">STUDY.OS</span>
+              <span class="g blink-cursor">_</span>
+            </div>
+            <div class="av-meta-row">
+              <span>MON 28 APR</span>
+              <span class="av-sep">·</span>
+              <span class="g mono">10:35:22</span>
+              <span class="av-sep">·</span>
+              <span>2 SUBJECTS</span>
+            </div>
+          </div>
+          <div class="av-hr"></div>
+          <div class="av-toolbar-row">
+            <span class="av-label">/ SUBJECTS</span>
+            <div class="av-btn-sm btn-primary-sm">+ Add Subject</div>
+          </div>
+          <div class="av-subject-grid" id="hl-subjects">
+            <div class="av-subject-card" style="--c:#3ddc84">
+              <div class="asc-header">
+                <div class="asc-title">
+                  <span class="asc-dot" style="background:#3ddc84;box-shadow:0 0 6px #3ddc8466;"></span>
+                  <span style="color:#3ddc84;font-size:11px;font-weight:600;">Biology</span>
+                </div>
+                <div style="display:flex;gap:3px;">
+                  <div class="asc-icon-btn">✕</div>
+                </div>
+              </div>
+              <div class="asc-path">~/Documents/Biology</div>
+              <div class="asc-divider"></div>
+              <div class="asc-files">
+                <div class="asc-file" style="color:#3ddc84;">◆ <span>Chapter 1 Notes</span></div>
+                <div class="asc-file" style="color:#3ddc84;">◆ <span>Cell Structure</span></div>
+                <div class="asc-file" style="color:#3ddc84;">◆ <span>Mitosis</span></div>
+              </div>
+              <div class="asc-new-btn" style="border-color:#3ddc8430;color:#3ddc8488;">+ New Note</div>
+            </div>
+            <div class="av-subject-card" style="--c:#ffb34a">
+              <div class="asc-header">
+                <div class="asc-title">
+                  <span class="asc-dot" style="background:#ffb34a;box-shadow:0 0 6px #ffb34a66;"></span>
+                  <span style="color:#ffb34a;font-size:11px;font-weight:600;">Chemistry</span>
+                </div>
+                <div style="display:flex;gap:3px;">
+                  <div class="asc-icon-btn">✕</div>
+                </div>
+              </div>
+              <div class="asc-path">~/Documents/Chemistry</div>
+              <div class="asc-divider"></div>
+              <div class="asc-files">
+                <div class="asc-file" style="color:#ffb34a;">◆ <span>Atomic Structure</span></div>
+                <div class="asc-file" style="color:#ffb34a;">◆ <span>Bonding</span></div>
+              </div>
+              <div class="asc-new-btn" style="border-color:#ffb34a30;color:#ffb34a88;">+ New Note</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── VIEW: Editor ────────────────────────────────────────── -->
+        <div class="av" id="av-editor">
+          <div class="av-bar" style="padding:8px 14px;">
+            <div class="av-btn-sm" style="gap:4px;">← Back</div>
+            <div style="flex:1;display:flex;align-items:center;gap:6px;margin:0 12px;">
+              <span class="g">◆</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text-1);">Chapter 1 Notes</span>
+              <span style="font-size:10px;color:var(--text-3);">✎</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span class="asc-badge" style="border-color:#3ddc8440;color:#3ddc84;">Biology</span>
+              <div class="av-btn-sm">▶ Preview</div>
+              <div class="av-btn-sm btn-primary-sm">⬆ Save</div>
+            </div>
+          </div>
+          <div class="av-hr"></div>
+          <div class="av-editor-body">
+            <div class="av-sidebar" id="hl-sidebar">
+              <div class="avs-label">ADD BLOCK</div>
+              <div class="avs-btn"><span style="color:#d8e8f0;font-weight:700;">H1</span><span>Heading</span></div>
+              <div class="avs-btn"><span style="color:#7a909e;font-weight:700;">H2</span><span>Subheading</span></div>
+              <div class="avs-btn"><span style="color:#9ab0bc;">¶</span><span>Body</span></div>
+              <div class="avs-btn"><span style="color:#00c8d4;">§</span><span>Section</span></div>
+              <div class="avs-btn"><span style="color:#00c8d4;">⬜</span><span>Image</span></div>
+              <div class="avs-btn avs-btn-sel"><span style="color:#3ddc84;font-weight:700;">?</span><span style="color:#3ddc84;">Questions</span></div>
+              <div class="avs-divider"></div>
+              <div class="avs-label" style="margin-top:2px;">LAYOUT</div>
+              <div style="display:flex;gap:4px;margin-bottom:8px;">
+                <div class="avs-col-btn">1 Col</div>
+                <div class="avs-col-btn avs-col-sel">2 Col</div>
+              </div>
+              <div class="avs-label">SPACING</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+                <div class="avs-field">Top<span>0</span></div>
+                <div class="avs-field">Right<span>0</span></div>
+                <div class="avs-field">Bottom<span>0</span></div>
+                <div class="avs-field">Left<span>0</span></div>
+              </div>
+            </div>
+            <div class="av-canvas" id="hl-canvas">
+              <div class="av-block ab-span2">
+                <div class="ab-badge">heading</div>
+                <div style="color:#3ddc84;font-size:17px;font-weight:700;margin-top:5px;line-height:1.2;">Chapter 1: The Cell</div>
+              </div>
+              <div class="av-block">
+                <div class="ab-badge">body</div>
+                <div class="ab-lines" style="margin-top:5px;">
+                  <div class="ab-line" style="width:100%"></div>
+                  <div class="ab-line" style="width:82%"></div>
+                  <div class="ab-line" style="width:91%"></div>
+                  <div class="ab-line" style="width:65%"></div>
+                </div>
+              </div>
+              <div class="av-block">
+                <div class="ab-badge">section</div>
+                <div style="color:#3ddc84;font-size:10px;font-weight:600;margin-top:5px;">Key Functions</div>
+                <div class="ab-lines" style="margin-top:4px;">
+                  <div class="ab-line" style="width:100%"></div>
+                  <div class="ab-line" style="width:75%"></div>
+                </div>
+              </div>
+              <div class="av-block ab-sel ab-span2" id="hl-questions-block">
+                <div class="ab-badge" style="color:#3ddc84;background:rgba(61,220,132,0.08);border:1px solid #267a52;">questions</div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:6px;">
+                  <span style="color:#3ddc84;font-size:11px;font-weight:700;">?</span>
+                  <div style="flex:1;background:var(--bg-2);border:1px solid var(--border);border-radius:3px;padding:4px 7px;font-size:10px;color:var(--text-3);">Topic: Cell Biology</div>
+                </div>
+                <div class="ab-lines" style="margin-top:6px;">
+                  <div class="ab-line" style="width:100%;background:var(--border-hi);"></div>
+                  <div class="ab-line" style="width:78%;background:var(--border-hi);"></div>
+                  <div class="ab-line" style="width:88%;background:var(--border-hi);"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── VIEW: Viewer ────────────────────────────────────────── -->
+        <div class="av" id="av-viewer">
+          <div class="av-bar" style="padding:8px 14px;">
+            <div class="av-btn-sm">← Back</div>
+            <div style="flex:1;display:flex;align-items:center;gap:6px;margin:0 10px;overflow:hidden;">
+              <span style="color:#3ddc84;">◆</span>
+              <span style="font-size:12px;font-weight:600;color:var(--text-1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Chapter 1 Notes</span>
+              <span style="font-size:10px;color:var(--text-3);white-space:nowrap;">Biology</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <span style="font-size:10px;color:var(--text-3);">28 Apr 2025</span>
+              <div class="av-btn-sm" id="hl-search-btn">⌕ Search</div>
+              <div class="av-btn-sm btn-primary-sm">✎ Edit</div>
+            </div>
+          </div>
+          <!-- Search bar -->
+          <div class="av-search-bar" id="hl-search">
+            <div class="av-search-input">cell membrane</div>
+            <span style="font-size:10px;color:var(--text-2);min-width:50px;text-align:right;">2 / 4</span>
+            <div class="av-btn-sm">↑</div>
+            <div class="av-btn-sm">↓</div>
+            <div class="av-btn-sm">✕</div>
+          </div>
+          <div class="av-hr"></div>
+          <div class="av-viewer-content">
+            <div style="grid-column:span 2;">
+              <h1 style="color:#3ddc84;font-size:18px;font-weight:700;margin-bottom:6px;font-family:var(--font-mono);">Chapter 1: The Cell</h1>
+            </div>
+            <div>
+              <p style="font-size:11px;color:#9ab0bc;line-height:1.8;">The <mark class="av-hl">cell membrane</mark> is a thin, flexible layer that surrounds every cell, controlling what enters and exits...</p>
+            </div>
+            <div>
+              <div style="color:#3ddc84;font-size:12px;font-weight:600;margin-bottom:4px;">Key Functions</div>
+              <p style="font-size:11px;color:#9ab0bc;line-height:1.8;">The <mark class="av-hl av-hl-focus">cell membrane</mark> acts as a selective barrier, allowing nutrients in while keeping waste out.</p>
+            </div>
+            <div style="grid-column:span 2;" id="hl-flashcard">
+              <div class="av-flashcard-block">
+                <div class="avf-header">
+                  <span style="color:#3ddc84;font-weight:700;font-size:11px;">? QUESTIONS</span>
+                  <span style="color:#7a909e;font-size:10px;">Cell Biology</span>
+                  <span style="color:#3d4e58;font-size:10px;">2 / 5</span>
+                </div>
+                <div class="avf-progress"><div class="avf-bar" style="width:40%"></div></div>
+                <div class="avf-question">What is the primary function of the cell membrane?</div>
+                <div class="avf-textarea">Controls what enters and exits the cell, maintaining internal balance...</div>
+                <div style="display:flex;gap:6px;">
+                  <div class="avf-btn-next">Next →</div>
+                  <div class="avf-btn-skip">Skip</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /aw-content -->
+    </div><!-- /app-window -->
+  </div><!-- /story-pin -->
+
+  <!-- Story steps -->
+  <div class="story-steps">
+
+    <div class="story-step" data-view="main" data-focus="none" data-zoom="1" data-ox="50%" data-oy="50%">
+      <div class="sstep-inner">
+        <div class="sstep-num">01</div>
+        <h2 class="sstep-title">Your study workspace.</h2>
+        <p class="sstep-body">StudyNotes lives on your desktop — no browser, no login, no cloud. Everything is stored as plain files in folders you already own.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="main" data-focus="subjects" data-zoom="1" data-ox="50%" data-oy="65%">
+      <div class="sstep-inner">
+        <div class="sstep-num">02</div>
+        <h2 class="sstep-title">Organise by subject.</h2>
+        <p class="sstep-body">Add a subject and link it to any folder on your Mac or PC. Give it a name and a colour — that accent flows through everything in the app. Notes inside the folder appear instantly.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="editor" data-focus="none" data-zoom="1" data-ox="50%" data-oy="50%">
+      <div class="sstep-inner">
+        <div class="sstep-num">03</div>
+        <h2 class="sstep-title">The block editor.</h2>
+        <p class="sstep-body">Notes are built from blocks — discrete chunks of content that sit in a 2-column grid. Add a block from the left panel, click it to select it, and style it from the same panel.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="editor" data-focus="sidebar" data-zoom="1.7" data-ox="18%" data-oy="40%">
+      <div class="sstep-inner">
+        <div class="sstep-num">04</div>
+        <h2 class="sstep-title">Six block types.</h2>
+        <p class="sstep-body">Heading, subheading, body, section, image, and questions. Each has its own style controls — colour, font, size, weight. Section blocks have separate title and content styles. Image blocks have border, radius, and colour.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="editor" data-focus="canvas" data-zoom="1.2" data-ox="58%" data-oy="55%">
+      <div class="sstep-inner">
+        <div class="sstep-num">05</div>
+        <h2 class="sstep-title">Your canvas.</h2>
+        <p class="sstep-body">Blocks sit in a masonry grid — each column stacks independently, so a tall block on the right doesn't leave dead space on the left. Set any block to 1 or 2 columns wide. Add padding on any side to fine-tune spacing.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="viewer" data-focus="none" data-zoom="1" data-ox="50%" data-oy="50%">
+      <div class="sstep-inner">
+        <div class="sstep-num">06</div>
+        <h2 class="sstep-title">Study mode.</h2>
+        <p class="sstep-body">The viewer strips away all the editor chrome and presents your note cleanly. Every block type renders exactly as you styled it. Switch back to the editor any time with one click.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="viewer" data-focus="search" data-zoom="1" data-ox="50%" data-oy="22%">
+      <div class="sstep-inner">
+        <div class="sstep-num">07</div>
+        <h2 class="sstep-title">Search your notes.</h2>
+        <p class="sstep-body">Hit the search button and type anything. Matches are highlighted in amber across all blocks as you type. Navigate between them with ↑↓ or Enter — the view scrolls straight to each one.</p>
+      </div>
+    </div>
+
+    <div class="story-step" data-view="viewer" data-focus="flashcard" data-zoom="1" data-ox="50%" data-oy="72%">
+      <div class="sstep-inner">
+        <div class="sstep-num">08</div>
+        <h2 class="sstep-title">Questions blocks.</h2>
+        <p class="sstep-body">Add a questions block to any note and set a topic. In the viewer it becomes a live drill — questions appear one at a time, you type your answer, then move on. There's also a one-click button to copy a ready-made AI prompt for generating questions on that topic.</p>
+      </div>
+    </div>
+
+  </div><!-- /story-steps -->
+</div><!-- /story-section -->
+
+<!-- ── Features ────────────────────────────────────────────────────────── -->
+<section style="background:var(--bg-1);border-top:1px solid var(--border);">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Also worth knowing</div>
+      <h2 class="section-title">The smaller things<br>that add up.</h2>
+    </div>
+    <div class="features-grid" style="margin-top:48px;">
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">⬆</div>
+        <div class="feature-title">Auto-save</div>
+        <div class="feature-desc">Notes save automatically 3 seconds after your last change. The file on disk is always up to date.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">◆</div>
+        <div class="feature-title">Plain JSON files</div>
+        <div class="feature-desc">Notes are saved as .snotes files — plain JSON in whatever folder you choose. No database, no lock-in.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">⊞</div>
+        <div class="feature-title">Rename on save</div>
+        <div class="feature-desc">Rename a note and the file on disk renames with it. The subject page always reflects the real filename.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">✕</div>
+        <div class="feature-title">Confirm to delete</div>
+        <div class="feature-desc">Deleting a note or subject requires typing the name to confirm. No accidental deletions.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">◈</div>
+        <div class="feature-title">Subject colours</div>
+        <div class="feature-desc">Pick any colour for a subject. The accent applies to card borders, block highlights, and the flashcard glow.</div>
+      </div>
+      <div class="feature-card reveal reveal-delay-3">
+        <div class="feature-icon">⌕</div>
+        <div class="feature-title">Copy AI prompt</div>
+        <div class="feature-desc">Questions blocks have a one-click button to copy a ready-made AI prompt for generating exam questions on that topic.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── Built with ──────────────────────────────────────────────────────── -->
+<div class="built-with">
+  <div class="container">
+    <div class="reveal">
+      <div class="section-label">Built with</div>
+      <div class="tech-list">
+        <span class="tech-tag">Electron</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Vite</span>
+        <span class="tech-tag">electron-builder</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA ──────────────────────────────────────────────────────────────── -->
+<section>
+  <div class="container" style="text-align:center;">
+    <div class="reveal">
+      <div class="section-label" style="justify-content:center;">Get started</div>
+      <h2 class="section-title" style="max-width:480px;margin:0 auto 16px;">Ready to try it?</h2>
+      <p class="section-desc" style="margin:0 auto 40px;">Free to download. No account. No subscription. Your notes stay on your machine.</p>
+      <a href="downloads.html" class="btn btn-primary btn-lg">⬇ Download StudyNotes</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── Footer ───────────────────────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <div class="footer-logo"><span class="accent">&gt;</span> STUDY.OS</div>
+    <div class="footer-links">
+      <a href="index.html">About</a>
+      <a href="downloads.html">Downloads</a>
+      <a href="https://github.com/D01dmg/StudyNotes" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-copy">MIT License · Free and open source</div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
